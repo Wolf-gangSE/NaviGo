@@ -1,5 +1,5 @@
 create table alerts(id uuid primary key default gen_random_uuid(), user_id uuid not null default auth.uid() references auth.users on delete cascade,
-  tipo text not null check (tipo in ('acidente','transito','obra','buraco','perigo','policia','parado')),
+  tipo text not null check (tipo in ('acidente','transito','obra','buraco','perigo','policia','parado','radar','lombada')),
   lat float8 not null check (lat between -90 and 90), lon float8 not null check (lon between -180 and 180), created_at timestamptz not null default now());
 alter table alerts enable row level security;
 create policy ler on alerts for select using (true);
