@@ -140,7 +140,7 @@ export default function App() {
   return (
     <SafeAreaProvider><SafeAreaView style={{ flex: 1, backgroundColor: c.bg }}>
       {going && <Awake />}
-      <View style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0 }}><WebView ref={web} style={{ flex: 1 }} applicationNameForUserAgent="NaviGo/1.0 (br.com.navigo.app)" source={{ html, baseUrl: 'https://localhost/' }} originWhitelist={['*']}
+      <View style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0 }}><WebView ref={web} style={{ flex: 1 }} applicationNameForUserAgent="NaviGo/1.0 (br.com.navigo.app)" source={{ html, baseUrl: 'https://github.com/Wolf-gangSE/NaviGo' }} originWhitelist={['*']}
         onMessage={e => e.nativeEvent.data === 'ok' ? setReady(true) : setMsg('Mapa não carregou. Verifique a internet e reabra o app.')} /></View>
       <View style={box}>
         {going ? <Text style={[t, { fontSize: 22, fontWeight: '800' }]}>{info?.turn || 'Aguardando GPS…'}</Text>
